@@ -29,6 +29,9 @@
 - `server.maxConnectionAge.seconds`, `server.maxConnectionAgeGrace.seconds`, `server.maxConnectionIdle.seconds`
   and `server.tlsSessionTimeout.seconds`; with revocation checks active, `maxConnectionAge` defaults to 1800 s
   and `maxConnectionIdle` to 60 s.
+- Local demo of the revocation flow with the Management Node and both federators (`scripts/revocation-demo`):
+  one script sets up a throwaway Vault, test certificates, Keycloak clients and Management Node data, runs the
+  components and revokes certificates; see `scripts/revocation-demo/README.md`.
 
 ### Changed
 

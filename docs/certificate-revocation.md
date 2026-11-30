@@ -137,6 +137,10 @@ Metrics are served in Prometheus format at `GET http://<host>:${metrics.port}/me
 
 The `role` tag is `producer` or `consumer`.
 
+## Testing locally
+
+`scripts/revocation-demo/README.md` in this repository walks through the whole flow on one machine. It runs the Management Node and both federators, revokes the certificates of each side during a live stream and stops the Management Node to show fail-closed. One script, `scripts/revocation-demo/demo.sh`, sets everything up and removes it afterwards.
+
 ## Configuration reference
 
 See the `Revocation` sections of `src/configs/server.properties` and `src/configs/client.properties`. The `revocation.*` keys are the same on both sides; the consumer adds `client.tlsEnabled` (default `true`) and `client.tlsSessionTimeout.seconds` (default `300`), and uses `metrics.port=9465`. Keys:
