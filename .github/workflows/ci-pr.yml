@@ -40,16 +40,17 @@ jobs:
           GH_PACKAGES_PAT: ${{ secrets.GH_PACKAGES_PAT }}
         run: ./mvnw $MAVEN_CLI_OPTS verify
 
+      # Fail early if Maven did not generate the coverage report expected by SonarCloud.
+      - name: Verify JaCoCo XML exists
+        run: test -f target/site/jacoco/jacoco.xml
+
       # Send the coverage report produced by the verified build to SonarCloud.
       - name: Publish coverage to SonarCloud
+        if: github.actor != 'dependabot[bot]' && (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository)
         env:
           GH_PACKAGES_PAT: ${{ secrets.GH_PACKAGES_PAT }}
           SONAR_TOKEN: ${{ secrets.SONAR_TOKEN_N3 }}
         run: ./mvnw $MAVEN_CLI_OPTS verify -Dsonar.projectKey=National-Node-Net_federator -Dsonar.organization=national-node-net -Dsonar.coverage.jacoco.xmlReportPaths=target/site/jacoco/jacoco.xml org.sonarsource.scanner.maven:sonar-maven-plugin:sonar
-
-      # Fail early if Maven did not generate the coverage report expected by SonarCloud.
-      - name: Verify JaCoCo XML exists
-        run: test -f target/site/jacoco/jacoco.xml
 
   lint:
     name: Lint
